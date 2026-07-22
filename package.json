@@ -1,0 +1,12 @@
+{
+  "name": "weather-widget",
+  "version": "1.0.0",
+  "description": "A simple weather widget",
+  "license": "MIT",
+  "author": "Yanvari",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  }
+}

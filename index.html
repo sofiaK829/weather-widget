@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<head>
+    <title>weather widget</title>
+    <link rel="icon", type="image/x-icon" href="catNoBg.png">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap');
+
+body{
+    margin:0;
+    height:100vh;
+    font-family: 'Pixelify Sans', monospace;
+    color:darkslateblue; 
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.window-control {
+    width: 420px;/*420*/
+    height: 520px;/*520*/
+    position: relative;
+    background: rgba(0, 0, 0, 0.001); 
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    -webkit-app-region: drag;
+}
+
+.buttons-container {
+    background: rgba(0, 0, 0, 0.001); 
+    position: absolute;
+    top: -20px;        /* Сделай 15px или 20px, чтобы кнопки сели на шапку виджета */
+    right: 10px;       /* Сдвиг влево от правого края, чтобы войти в зону виджета */
+    
+    display: flex;
+    gap: 3px;          /* Зазор между облачком и пином */
+    z-index: 10;
+    -webkit-app-region: no-drag;
+}
+
+.control-btn {
+    width: 60px;    
+    height: 60px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+.window1{
+    width: 370px; height: 470px;
+    background-image: url('sky.png');
+    background-size: 100% 100%;
+    border-radius: 20px;
+    border: 7px solid rgb(98, 71, 133);  
+    place-items: center;
+    box-sizing:border-box;
+    padding: 0 0 20px 0;
+
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-between; /* Равномерно распределяем блоки */
+
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated; 
+    image-rendering: crisp-edges;/*для сафари и др более старых браузеров*/
+
+    -webkit-app-region: inherit;/*наследование региона*/
+    }
+
+    /* Applied automatically from 18:00 until 06:00. */
+    .window1.night-theme {
+        background-image: url('nightSky.png');
+        border-color: rgb(72, 58, 110);
+        color: rgb(245, 236, 255);
+    }
+
+    .window1.rain-theme{
+        background-image: url('rain.gif');
+        border-color: rgb(65, 59, 82);
+        color: rgb(245, 236, 255);
+    }
+
+    .weather-h {
+        font-size: 30px;
+       background: rgb(193, 174, 209); 
+        width: 100%;
+        padding: 15px 0;
+        box-sizing: border-box;
+        border-radius:12px;
+        font-weight: bold;
+        text-align: left;
+        padding-left: 20px;
+
+           display: flex;
+    justify-content: space-between; /* Weather слева, дата справа на той же линии */
+    align-items: baseline;
+    }
+
+    .weather-h p {
+    margin: 0;
+}
+
+#date {
+    font-size: 15px;       /* размер поменьше относительно Weather */
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+    .night-theme .weather-h {
+        background: rgba(78, 65, 112, 0.9);
+    }
+    .rain-theme .weather-h {
+        background: rgba(69, 64, 82, 0.9);
+    }
+
+  .temp-display {
+    font-size: 48px; /* больше/меньше здесь */
+    font-weight: bold;
+    /* Сдвигаем блок ниже: 40px сверху, 0 по бокам, 10px снизу */
+    margin: 47px 0 10px 0;
+}
+
+/* Блок с дополнительными параметрами (ветер и влажность) */
+.details-group {
+    width: calc(100% - 40px);
+    display: flex;
+    justify-content: space-around; /* Распределяем влажность и ветер в одну строку */
+    background: rgba(226, 216, 240, 0.877);
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-top: auto; /* Прижимает блок к низу */
+}
+
+.night-theme .details-group {
+    background: rgba(83, 67, 113, 0.88);
+}
+
+.rain-theme .details-group {
+    background: rgba(65, 77, 112, 0.88);
+}
+
+.detail-item {
+    font-size: 17px;
+    text-align: center;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+</style>
+</head>
+<body>
+    <div class="window-control">
+        <div class="buttons-container">
+        <button class="control-btn" id="pinBtn" type="button" aria-label="Pin widget"><img src="pin.png" alt=""></button>
+        <button class="control-btn" id="closeBtn" type="button" aria-label="Close widget"><img src="cloud.png.png" alt=""></button>
+       </div>
+        <div class="window1" id="window1">
+   
+        <div class="weather-h"> 
+            <p id="weather">Weather</p> 
+             <span id="date"></span>
+        </div>
+
+             <div id="temp" class="temp-display">--°C</div>
+             <div class="details-group">
+            <div class="detail-item">
+                <div>Humidity</div>
+                <div id="humidity" class="detail-value">--%</div>
+            </div>
+            <div class="detail-item">
+                <div>Wind</div>
+                <div id="wind" class="detail-value">-- km/h</div>
+            </div>
+             <div class="detail-item">
+                <div>Rain</div>
+                <div id="rain" class="detail-value">-- mm</div>
+            </div>
+        </div>
+    </div>
+    </div>
+<script>
+const apiURL = "https://api.open-meteo.com/v1/forecast?latitude=44.804&longitude=20.4651&current=temperature_2m,relative_humidity_2m,rain,wind_speed_10m&timezone=Europe%2FBelgrade";
+async function getWeather(){
+    try{
+        const response = await fetch(apiURL); 
+        if(!response.ok){
+            throw new Error("Network response was not ok");
+        }
+        const data = await response.json();
+        console.log(data);
+
+        const temperature = data.current.temperature_2m;
+        const windSpeed = data.current.wind_speed_10m;
+        const humidity = data.current.relative_humidity_2m;
+        const rain = data.current.rain;
+
+            document.getElementById("temp").textContent = `${temperature}°C`;
+            document.getElementById("humidity").textContent = `${humidity}%`;
+            document.getElementById("wind").textContent = `${windSpeed} km/h`;
+            document.getElementById("rain").textContent = `${rain} mm`;
+            updateRainTheme(rain);
+    }
+    catch(error){
+        console.error(error);
+    }
+}
+
+const date = new Date();
+document.getElementById('date').innerHTML = date.toDateString();
+
+function updateTheme() {
+    const hour = new Date().getHours();
+    const isNight = hour >= 18 || hour < 6;
+    document.querySelector('.window1').classList.toggle('night-theme', isNight);
+}
+
+function updateRainTheme(rainAmount) {
+    const isRainy = Number(rainAmount) > 0;
+    document.querySelector('.window1').classList.toggle('rain-theme', isRainy);
+}
+
+// WINDOW CONTROL BUTTONS
+const closeButton = document.getElementById('closeBtn');
+const pinButton = document.getElementById('pinBtn');
+
+if (closeButton && window.windowControls) {
+    closeButton.addEventListener('click', () => window.windowControls.close());
+}
+
+if (pinButton && window.windowControls) {
+    pinButton.addEventListener('click', () => window.windowControls.togglePin());
+    // Updates the appearance only after Electron confirms the new pin state.
+    window.windowControls.onPinStatus((isPinned) => {
+        pinButton.classList.toggle('active', isPinned);
+        pinButton.style.opacity = isPinned ? '1' : '0.6';
+    });
+}
+
+getWeather();
+updateTheme();
+
+setInterval(updateTheme, 60 * 60 * 1000);
+const updateInterval = 15*60*1000; // 15 минут в миллисекундах
+setInterval(getWeather, updateInterval);
+</script>
+</body>
+</html>
